@@ -30,6 +30,7 @@ function Index() {
   const [wishMessage, setWishMessage] = useState("");
   const [countdown, setCountdown] = useState({ days: "--", hours: "--", minutes: "--", seconds: "--" });
   const [isOpened, setIsOpened] = useState(false);
+  const [isOpening, setIsOpening] = useState(false);
 
   const guestbookQuery = useQuery({ queryKey: ["wedding-guestbook"], queryFn: () => getWeddingGuestbook() });
   const rsvpMutation = useMutation({
@@ -115,10 +116,14 @@ function Index() {
     <main className="invitation-site" id="top">
       {!isOpened && (
         <button
-          className="opening-screen"
+          className={isOpening ? "opening-screen is-opening" : "opening-screen"}
           type="button"
           aria-label="Open wedding invitation"
-          onClick={() => setIsOpened(true)}
+          disabled={isOpening}
+          onClick={() => {
+            setIsOpening(true);
+            window.setTimeout(() => setIsOpened(true), 900);
+          }}
         >
           <span className="opening-envelope" aria-hidden="true">
             <span className="opening-emboss" />
@@ -149,10 +154,6 @@ function Index() {
             <p className="hero-date">{dateLong}</p>
             <p className="hero-location">SAVE THE DATE · {dateShort}</p>
           </div>
-          <BotanicalEngraving className="hero-botanical botanical-left" />
-          <BotanicalEngraving className="hero-botanical botanical-right" />
-          <span className="hero-corner corner-tl" /><span className="hero-corner corner-tr" />
-          <span className="hero-corner corner-bl" /><span className="hero-corner corner-br" />
         </div>
         <a className="scroll-cue" href="#invitation"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} strokeWidth={1.4} /></a>
       </section>
