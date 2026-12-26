@@ -29,6 +29,7 @@ function Index() {
   const [rsvpMessage, setRsvpMessage] = useState("");
   const [wishMessage, setWishMessage] = useState("");
   const [countdown, setCountdown] = useState({ days: "--", hours: "--", minutes: "--", seconds: "--" });
+  const [isOpened, setIsOpened] = useState(false);
 
   const guestbookQuery = useQuery({ queryKey: ["wedding-guestbook"], queryFn: () => getWeddingGuestbook() });
   const rsvpMutation = useMutation({
@@ -54,6 +55,11 @@ function Index() {
     },
     onError: () => setWishMessage("We couldn't send your note. Please try again."),
   });
+
+  useEffect(() => {
+    document.body.style.overflow = isOpened ? "" : "hidden";
+    return () => { document.body.style.overflow = ""; };
+  }, [isOpened]);
 
   useEffect(() => {
     document.documentElement.classList.add("has-reveal");
@@ -107,6 +113,25 @@ function Index() {
 
   return (
     <main className="invitation-site" id="top">
+      {!isOpened && (
+        <div className="opening-screen" role="dialog" aria-modal="true" aria-label="Wedding invitation cover">
+          <div className="opening-backdrop" />
+          <div className="opening-card">
+            <div className="opening-card-inner">
+              <span className="opening-kicker">A WEDDING INVITATION</span>
+              <div className="opening-monogram">V <i>&</i> U</div>
+              <p className="opening-names">Anh Vũ <i>&</i> Tú Uyên</p>
+              <span className="opening-date">23 · 07 · 2027</span>
+              <button className="open-invitation" type="button" onClick={() => setIsOpened(true)}>
+                <span>Click to open</span>
+                <i aria-hidden="true">↗</i>
+              </button>
+            </div>
+            <span className="opening-wax" aria-hidden="true">V<i>&</i>U</span>
+          </div>
+          <p className="opening-footnote">WITH LOVE, AND THE PROMISE OF FOREVER</p>
+        </div>
+      )}
       <header className="site-header">
         <a href="#top" className="brand-mark" aria-label="Vũ and Tú Uyên, home"><span>V</span><i>&</i><span>U</span></a>
         <nav aria-label="Main navigation">
@@ -124,7 +149,7 @@ function Index() {
             <p className="hero-overline">TOGETHER WITH JOY</p>
             <div className="crest" aria-hidden="true"><span>V</span><i>&</i><span>U</span></div>
             <p className="hero-invite">WITH FULL HEARTS,</p>
-            <h1 id="hero-title"><span>Vũ</span><em>&</em><span>Tú Uyên</span></h1>
+            <h1 id="hero-title"><span className="hero-script">Anh Vũ <i>&</i> Tú Uyên</span></h1>
             <p className="hero-subtitle">invite you to celebrate their wedding</p>
             <div className="hero-rule"><span /></div>
             <p className="hero-date">{dateLong}</p>
@@ -204,16 +229,16 @@ function Index() {
         <div className="attire-copy reveal">
           <div className="section-eyebrow"><span>03</span><span className="eyebrow-line" /><span>WHAT TO WEAR</span></div>
           <p className="small-caps">DRESS WITH EASE</p>
-          <h2>A thoughtful<br /><em>touch of blue.</em></h2>
-          <p className="body-copy">We are preparing a few notes to help you feel at ease on the day. More details on the dress code will be shared with you soon.</p>
-          <span className="attire-footnote">A LITTLE GUIDANCE, WITH LOVE</span>
+          <h2>A palette of<br /><em>timeless tones.</em></h2>
+          <p className="body-copy">We invite you to dress in soft, understated colours that feel at home in the celebration. Choose a shade that feels like you.</p>
+          <span className="attire-footnote">BURGUNDY · IVORY · CHAMPAGNE · SAGE</span>
         </div>
-        <div className="attire-art reveal" aria-label="A palette of soft blue, ivory and sage tones">
+        <div className="attire-art reveal" aria-label="Wedding dress code palette in burgundy, ivory, champagne and sage">
           <div className="fabric-swatch swatch-ivory"><span>IVORY</span></div>
-          <div className="fabric-swatch swatch-mist"><span>MIST</span></div>
-          <div className="fabric-swatch swatch-blue"><span>SLATE</span></div>
+          <div className="fabric-swatch swatch-mist"><span>CHAMPAGNE</span></div>
+          <div className="fabric-swatch swatch-blue"><span>BURGUNDY</span></div>
           <div className="fabric-swatch swatch-sage"><span>SAGE</span></div>
-          <p className="palette-caption">A PALETTE IN SOFT, NATURAL TONES</p>
+          <p className="palette-caption">A SOFT PALETTE FOR OUR SPECIAL DAY</p>
         </div>
       </section>
 
@@ -221,8 +246,8 @@ function Index() {
         <div className="rsvp-copy reveal">
           <div className="section-eyebrow"><span>04</span><span className="eyebrow-line" /><span>RESPONSE</span></div>
           <p className="small-caps">KINDLY REPLY</p>
-          <h2>Will you<br /><em>join us?</em></h2>
-          <p className="body-copy">Please let us know if you will be celebrating with us. We would be grateful for your response.</p>
+          <h2 className="rsvp-title"><span>Will you</span><em>join us?</em></h2>
+          <p className="body-copy">It would mean so much to have you there. Kindly let us know if you can celebrate this day with us.</p>
           <p className="reply-by">WE LOOK FORWARD TO HEARING FROM YOU.</p>
         </div>
         <form className="elegant-form reveal" onSubmit={handleRsvp}>
