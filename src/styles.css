@@ -633,3 +633,7 @@ body,.invitation-site { background: var(--paper); color: var(--ink); }
  .fabric-swatch { animation:none; }
  .opening-screen { animation:none; }
 }
+
+/* Keep the stationery clean: no hard rectangular corner frames */
+.hero-frame::before,.opening-screen::before,.opening-card::before { display:none; }
+.opening-card { border:0; border-radius:2px; }
