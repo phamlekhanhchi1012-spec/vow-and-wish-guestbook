@@ -3,6 +3,9 @@
 
 
 
+
+
+
 /* User-requested final direction: blank embossed burgundy cover, cream first page, simple colour dots */
 .opening-screen {
   position:fixed; inset:0; z-index:1000; width:100%; min-height:100svh; padding:0;
