@@ -149,6 +149,25 @@ function Index() {
         <div className="invitation-ornament" aria-hidden="true"><span /><span /><span /></div>
       </section>
 
+      <section className="photo-interlude section-shell" aria-label="A glimpse of the celebration">
+        <div className="photo-interlude-heading reveal">
+          <p className="small-caps">A MOMENT, A MEMORY</p>
+          <h2>Gathered in<br /><em>good company.</em></h2>
+          <p className="photo-caption">A celebration of the people, places and little moments that make a day unforgettable.</p>
+        </div>
+        <div className="photo-composition reveal">
+          <figure className="photo-large">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1500&q=85" alt="An intimate wedding celebration surrounded by flowers" loading="lazy" />
+            <figcaption>THE DAY WE BEGIN</figcaption>
+          </figure>
+          <figure className="photo-small">
+            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85" alt="Soft white flowers in natural light" loading="lazy" />
+            <figcaption>IN EVERY LITTLE DETAIL</figcaption>
+          </figure>
+          <span className="photo-seal" aria-hidden="true">V <i>&</i> U</span>
+        </div>
+      </section>
+
       <section className="details-section section-shell" id="details">
         <div className="section-eyebrow reveal"><span>02</span><span className="eyebrow-line" /><span>THE CELEBRATION</span></div>
         <div className="details-heading reveal"><p className="small-caps">KINDLY SAVE THE DATE</p><h2>Join us<br /><em>for the day.</em></h2></div>
