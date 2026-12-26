@@ -1,3 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap');
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
 
 
 
@@ -200,10 +204,7 @@ body {
 }
 @media(prefers-reduced-motion:reduce) { .fabric-swatch{animation:none} }
 
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap');
-@import "tailwindcss" source(none);
 @source "../src";
-@import "tw-animate-css";
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -839,3 +840,37 @@ body,.invitation-site { background: var(--paper); color: var(--ink); }
 /* Keep the stationery clean: no hard rectangular corner frames */
 .hero-frame::before,.opening-screen::before,.opening-card::before { display:none; }
 .opening-card { border:0; border-radius:2px; }
+
+
+/* Final typography and layout correction: ensure the handwritten display font is actually loaded and used */
+.hero h1 .hero-script,
+.hero h1 .hero-script i,
+.opening-names,
+.open-invitation span,
+.signature span,
+.footer-names,
+.rsvp-title em,
+.attire-copy h2 em,
+.guestbook-heading h2 em {
+  font-family:"Great Vibes",cursive !important;
+  font-weight:400;
+}
+.hero h1 .hero-script { font-size:clamp(76px,10vw,132px) !important; line-height:1.1; }
+.hero h1 .hero-script i { font-size:.78em; }
+.opening-names { font-size:clamp(48px,8vw,72px) !important; }
+.open-invitation span { font-size:36px !important; }
+.rsvp-title em { font-size:clamp(76px,8vw,112px) !important; }
+.attire-copy h2 em,.guestbook-heading h2 em { font-size:1.2em; }
+body { font-family:"DM Sans",sans-serif; }
+.invitation-section,.details-section,.attire-section,.guestbook-section {
+  border-radius:0;
+  box-shadow:0 16px 48px rgba(0,0,0,.16);
+}
+.invitation-section::before,.details-section::before,.attire-section::before,.guestbook-section::before {
+  border:1px solid rgba(117,72,66,.22);
+}
+.photo-interlude { max-width:900px; }
+@media(max-width:760px) {
+ .hero h1 .hero-script { font-size:clamp(62px,13vw,94px) !important; }
+ .rsvp-title em { font-size:82px !important; }
+}
