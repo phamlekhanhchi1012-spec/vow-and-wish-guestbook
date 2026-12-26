@@ -148,7 +148,7 @@ function Index() {
             <p className="hero-overline">TOGETHER WITH JOY</p>
             <div className="crest" aria-hidden="true"><span>V</span><i>&</i><span>U</span></div>
             <p className="hero-invite">WITH FULL HEARTS,</p>
-            <h1 id="hero-title"><span className="hero-script">Anh Vũ <i>&</i> Tú Uyên</span></h1>
+            <h1 id="hero-title"><span className="hero-script"><span>Anh Vũ</span><i>&</i><span>Tú Uyên</span></span></h1>
             <p className="hero-subtitle">invite you to celebrate their wedding</p>
             <div className="hero-rule"><span /></div>
             <p className="hero-date">{dateLong}</p>
@@ -252,7 +252,7 @@ function Index() {
         <div className="guestbook-heading reveal">
           <div className="section-eyebrow"><span>05</span><span className="eyebrow-line" /><span>THE GUESTBOOK</span></div>
           <p className="small-caps">WORDS TO KEEP</p>
-          <h2>Leave a little<br /><em>kindness here.</em></h2>
+          <h2>Send your words<br /><em>to the couple.</em></h2>
           <p className="body-copy">Your warm wishes will be treasured long after the day has passed. Leave a note for Vũ & Tú Uyên.</p>
         </div>
         <div className="guestbook-form-wrap reveal">
@@ -272,11 +272,15 @@ function Index() {
       </section>
 
       <footer className="site-footer">
-        <div className="footer-monogram">V <i>&</i> U</div>
-        <p className="footer-names">Vũ <i>&</i> Tú Uyên</p>
-        <p className="footer-line">WITH LOVE, AND THE PROMISE OF FOREVER.</p>
-        <span className="footer-date">{dateShort}</span>
-        <a href="#top" className="back-to-top">BACK TO TOP ↑</a>
+        <div className="footer-envelope">
+          <div className="footer-emboss" aria-hidden="true" />
+          <div className="footer-envelope-fold" aria-hidden="true" />
+          <div className="footer-monogram"><span>V <i>&</i> U</span></div>
+          <p className="footer-names">Vũ <i>&</i> Tú Uyên</p>
+          <p className="footer-line">WITH LOVE, AND THE PROMISE OF FOREVER.</p>
+          <span className="footer-date">{dateShort}</span>
+          <a href="#top" className="back-to-top">BACK TO TOP ↑</a>
+        </div>
         <div className="footer-bottom"><span>MADE WITH LOVE</span><span>23 JULY 2027</span><span>WE HOPE TO SEE YOU THERE</span></div>
       </footer>
     </main>
