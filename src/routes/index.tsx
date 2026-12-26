@@ -114,23 +114,17 @@ function Index() {
   return (
     <main className="invitation-site" id="top">
       {!isOpened && (
-        <div className="opening-screen" role="dialog" aria-modal="true" aria-label="Wedding invitation cover">
-          <div className="opening-backdrop" />
-          <div className="opening-card">
-            <div className="opening-card-inner">
-              <span className="opening-kicker">A WEDDING INVITATION</span>
-              <div className="opening-monogram">V <i>&</i> U</div>
-              <p className="opening-names">Anh Vũ <i>&</i> Tú Uyên</p>
-              <span className="opening-date">23 · 07 · 2027</span>
-              <button className="open-invitation" type="button" onClick={() => setIsOpened(true)}>
-                <span>Click to open</span>
-                <i aria-hidden="true">↗</i>
-              </button>
-            </div>
-            <span className="opening-wax" aria-hidden="true">V<i>&</i>U</span>
-          </div>
-          <p className="opening-footnote">WITH LOVE, AND THE PROMISE OF FOREVER</p>
-        </div>
+        <button
+          className="opening-screen"
+          type="button"
+          aria-label="Open wedding invitation"
+          onClick={() => setIsOpened(true)}
+        >
+          <span className="opening-envelope" aria-hidden="true">
+            <span className="opening-emboss" />
+            <span className="opening-wax"><span className="wax-leaf">❧</span></span>
+          </span>
+        </button>
       )}
       <header className="site-header">
         <a href="#top" className="brand-mark" aria-label="Vũ and Tú Uyên, home"><span>V</span><i>&</i><span>U</span></a>
@@ -174,25 +168,6 @@ function Index() {
         <div className="invitation-ornament" aria-hidden="true"><span /><span /><span /></div>
       </section>
 
-      <section className="photo-interlude section-shell" aria-label="A glimpse of the celebration">
-        <div className="photo-interlude-heading reveal">
-          <p className="small-caps">A MOMENT, A MEMORY</p>
-          <h2>Gathered in<br /><em>good company.</em></h2>
-          <p className="photo-caption">A celebration of the people, places and little moments that make a day unforgettable.</p>
-        </div>
-        <div className="photo-composition reveal">
-          <figure className="photo-large">
-            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1500&q=85" alt="An intimate wedding celebration surrounded by flowers" loading="lazy" />
-            <figcaption>THE DAY WE BEGIN</figcaption>
-          </figure>
-          <figure className="photo-small">
-            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85" alt="Soft white flowers in natural light" loading="lazy" />
-            <figcaption>IN EVERY LITTLE DETAIL</figcaption>
-          </figure>
-          <span className="photo-seal" aria-hidden="true">V <i>&</i> U</span>
-        </div>
-      </section>
-
       <section className="details-section section-shell" id="details">
         <div className="section-eyebrow reveal"><span>02</span><span className="eyebrow-line" /><span>THE CELEBRATION</span></div>
         <div className="details-heading reveal"><p className="small-caps">THE DAY WE HAVE BEEN WAITING FOR</p><h2>Our day,<br /><em>together.</em></h2></div>
@@ -233,12 +208,15 @@ function Index() {
           <p className="body-copy">We invite you to dress in soft, understated colours that feel at home in the celebration. Choose a shade that feels like you.</p>
           <span className="attire-footnote">BURGUNDY · IVORY · CHAMPAGNE · SAGE</span>
         </div>
-        <div className="attire-art reveal" aria-label="Wedding dress code palette in burgundy, ivory, champagne and sage">
-          <div className="fabric-swatch swatch-ivory"><span>IVORY</span></div>
-          <div className="fabric-swatch swatch-mist"><span>CHAMPAGNE</span></div>
-          <div className="fabric-swatch swatch-blue"><span>BURGUNDY</span></div>
-          <div className="fabric-swatch swatch-sage"><span>SAGE</span></div>
-          <p className="palette-caption">A PALETTE FOR OUR CELEBRATION</p>
+        <div className="attire-art reveal" aria-label="Dress code colour palette">
+          <span className="colour-dot colour-ivory" title="Ivory" />
+          <span className="colour-dot colour-champagne" title="Champagne" />
+          <span className="colour-dot colour-beige" title="Beige" />
+          <span className="colour-dot colour-taupe" title="Taupe" />
+          <span className="colour-dot colour-burgundy" title="Burgundy" />
+          <span className="colour-dot colour-brown" title="Brown" />
+          <span className="colour-dot colour-sage" title="Sage" />
+          <span className="colour-dot colour-black" title="Black" />
         </div>
       </section>
 
