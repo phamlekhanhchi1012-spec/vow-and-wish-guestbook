@@ -1,3 +1,102 @@
+
+
+/* User-requested final direction: blank embossed burgundy cover, cream first page, simple colour dots */
+.opening-screen {
+  position:fixed; inset:0; z-index:1000; width:100%; min-height:100svh; padding:0;
+  display:grid; place-items:center; border:0; border-radius:0; cursor:pointer;
+  background:linear-gradient(135deg,#765052 0%,#4c292d 48%,#2f171c 100%);
+}
+.opening-screen:focus-visible { outline:2px solid #e8d6a6; outline-offset:-8px; }
+.opening-envelope {
+  position:relative; display:block; width:min(100vw,460px); height:min(100svh,850px);
+  overflow:hidden; background:
+    radial-gradient(ellipse at 50% 48%,rgba(255,255,255,.045),transparent 62%),
+    repeating-linear-gradient(38deg,rgba(255,255,255,.012) 0 1px,transparent 1px 5px),
+    linear-gradient(145deg,#6b252d,#4a141d 54%,#36121a);
+  box-shadow:0 22px 70px rgba(0,0,0,.28),inset 0 0 70px rgba(20,3,8,.25);
+}
+.opening-envelope::before {
+  content:"";position:absolute;inset:0;opacity:.2;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 220 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d7b9a0' stroke-width='1.2' opacity='.8'%3E%3Cpath d='M110 250C105 190 112 145 110 12M110 160C70 140 55 110 52 72C88 88 106 120 110 160ZM110 126C147 102 166 75 168 40C132 55 114 85 110 126ZM110 205C78 188 58 166 48 137C82 148 101 174 110 205Z'/%3E%3Cpath d='M110 12C91 2 83 14 91 30C101 28 107 21 110 12ZM110 12C128 1 138 13 129 30C119 28 113 21 110 12Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:220px 260px;background-position:center;background-repeat:repeat;
+  filter:blur(.15px);
+}
+.opening-envelope::after {
+  content:"";position:absolute;inset:18px;border:1px solid rgba(218,190,145,.18);pointer-events:none;
+}
+.opening-emboss {
+  position:absolute;inset:0;opacity:.13;pointer-events:none;
+  background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 22px,rgba(238,215,187,.18) 23px,transparent 24px 48px);
+  mix-blend-mode:screen;
+}
+.opening-wax {
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:76px;height:76px;border-radius:50%;display:grid;place-items:center;
+  border:3px double #e5cb8b;
+  background:radial-gradient(circle at 32% 25%,#f0d995 0%,#c5a75d 42%,#8e6b35 74%,#d6b96f 100%);
+  box-shadow:0 4px 12px rgba(12,4,5,.35),inset 0 2px 5px rgba(255,255,255,.45),inset 0 -4px 7px rgba(75,43,15,.3);
+}
+.wax-leaf { color:#6d582d;font:38px "Cormorant Garamond",serif;transform:rotate(-22deg);text-shadow:0 1px rgba(255,255,255,.25); }
+.site-header { background:#591923; }
+.hero {
+  min-height:calc(100svh - 58px); padding:52px 22px 38px;
+  background:#f5f0e7 !important;color:#651c29;
+}
+.hero-frame {
+  width:min(100%,900px);min-height:min(700px,calc(100svh - 130px));padding:28px;
+  background:#f5f0e7 !important;border:0;box-shadow:none;
+}
+.hero-frame::before { inset:18px;border:1px solid rgba(101,28,41,.28); }
+.hero-inner { max-width:660px;padding:54px 20px 48px; }
+.hero-overline,.hero-invite,.hero-location,.hero-date,.hero h1,.hero-subtitle { color:#651c29 !important; }
+.hero-overline { letter-spacing:.28em;color:#8a5a58 !important; }
+.crest { border-color:#b8947c;color:#651c29; }
+.crest i { color:#a46e69; }
+.hero-invite,.hero-location { color:#8a5a58 !important; }
+.hero h1 .hero-script { color:#651c29 !important;font-family:"Great Vibes",cursive !important; }
+.hero h1 .hero-script i { color:#a46e69 !important; }
+.hero-subtitle { color:#795c55 !important; }
+.hero-rule { background:#d8c5b4; }
+.hero-rule span { background:#8c4b50; }
+.hero-date { color:#651c29 !important; }
+.hero-botanical { color:#9c7770;opacity:.48; }
+.scroll-cue { color:#7b4a4d; }
+.hero-corner { display:block;border-color:#a97870;width:34px;height:34px; }
+.invitation-section { background:#f5f0e7; }
+.invitation-section::before { border-color:rgba(101,28,41,.26); }
+.details-section,.attire-section,.guestbook-section { background:#f5f0e7; }
+.attire-section { grid-template-columns:.9fr 1.1fr; }
+.attire-art {
+  min-height:230px;display:grid;grid-template-columns:repeat(4,minmax(58px,82px));
+  grid-template-rows:repeat(2,minmax(58px,82px));align-content:center;justify-content:center;
+  gap:18px;padding:16px;
+}
+.colour-dot {
+  display:block;width:clamp(58px,7vw,82px);aspect-ratio:1;border-radius:50%;
+  border:1px solid rgba(61,40,35,.12);box-shadow:0 7px 16px rgba(53,32,28,.12);
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.colour-dot:hover { transform:translateY(-7px) scale(1.09);box-shadow:0 13px 22px rgba(53,32,28,.2); }
+.colour-ivory { background:#eee8dc; }
+.colour-champagne { background:#d9c5a8; }
+.colour-beige { background:#c8b59d; }
+.colour-taupe { background:#958477; }
+.colour-burgundy { background:#641b29; }
+.colour-brown { background:#62483d; }
+.colour-sage { background:#a4a58d; }
+.colour-black { background:#292625; }
+.attire-footnote,.palette-caption { display:none !important; }
+@media(max-width:760px) {
+ .hero { min-height:calc(100svh - 58px);padding:34px 12px 25px; }
+ .hero-frame { min-height:590px;padding:16px; }
+ .hero-inner { padding:48px 12px; }
+ .hero h1 .hero-script { font-size:clamp(66px,14vw,96px) !important; }
+ .attire-section { grid-template-columns:1fr; }
+ .attire-art { min-height:190px;grid-template-columns:repeat(4,58px);grid-template-rows:repeat(2,58px);gap:12px; }
+ .colour-dot { width:58px; }
+ .opening-envelope { width:min(100vw,430px);height:100svh; }
+}
+
 @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap');
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
