@@ -195,7 +195,7 @@ function Index() {
 
       <section className="details-section section-shell" id="details">
         <div className="section-eyebrow reveal"><span>02</span><span className="eyebrow-line" /><span>THE CELEBRATION</span></div>
-        <div className="details-heading reveal"><p className="small-caps">KINDLY SAVE THE DATE</p><h2>Join us<br /><em>for the day.</em></h2></div>
+        <div className="details-heading reveal"><p className="small-caps">THE DAY WE HAVE BEEN WAITING FOR</p><h2>Our day,<br /><em>together.</em></h2></div>
         <div className="details-panel reveal">
           <div className="date-panel">
             <span className="date-month">JULY</span>
@@ -229,7 +229,7 @@ function Index() {
         <div className="attire-copy reveal">
           <div className="section-eyebrow"><span>03</span><span className="eyebrow-line" /><span>WHAT TO WEAR</span></div>
           <p className="small-caps">DRESS WITH EASE</p>
-          <h2>A palette of<br /><em>timeless tones.</em></h2>
+          <h2>A little guide<br /><em>to what to wear.</em></h2>
           <p className="body-copy">We invite you to dress in soft, understated colours that feel at home in the celebration. Choose a shade that feels like you.</p>
           <span className="attire-footnote">BURGUNDY · IVORY · CHAMPAGNE · SAGE</span>
         </div>
@@ -238,7 +238,7 @@ function Index() {
           <div className="fabric-swatch swatch-mist"><span>CHAMPAGNE</span></div>
           <div className="fabric-swatch swatch-blue"><span>BURGUNDY</span></div>
           <div className="fabric-swatch swatch-sage"><span>SAGE</span></div>
-          <p className="palette-caption">A SOFT PALETTE FOR OUR SPECIAL DAY</p>
+          <p className="palette-caption">A PALETTE FOR OUR CELEBRATION</p>
         </div>
       </section>
 
