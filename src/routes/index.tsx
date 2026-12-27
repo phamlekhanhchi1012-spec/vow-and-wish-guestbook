@@ -123,14 +123,12 @@ function Index() {
           onClick={() => {
             if (isOpening) return;
             setIsOpening(true);
-            window.setTimeout(() => setIsOpened(true), 850);
+            window.setTimeout(() => setIsOpened(true), 900);
           }}
         >
           <span className="opening-envelope" aria-hidden="true">
-            <span className="opening-emboss" />
-            <span className="opening-flap opening-flap-left" />
-            <span className="opening-flap opening-flap-right" />
-            <span className="opening-wax"><span className="wax-leaf">✿</span></span>
+            <span className="opening-panel opening-panel-left" />
+            <span className="opening-panel opening-panel-right" />
           </span>
         </button>
       )}
