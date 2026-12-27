@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowDown, ArrowUpRight, CalendarDays, Check, Clock3, MapPin, Send } from "lucide-react";
 import { getWeddingGuestbook, submitGuestbookWish, submitWeddingRsvp } from "@/lib/wedding.functions";
 import { weddingConfig } from "@/lib/wedding-config";
+import inviteCoverSvg from "@/assets/invite-cover.svg?raw";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -127,8 +128,7 @@ function Index() {
           }}
         >
           <span className="opening-envelope" aria-hidden="true">
-            <span className="opening-panel opening-panel-left" />
-            <span className="opening-panel opening-panel-right" />
+            <span className="opening-svg" dangerouslySetInnerHTML={{ __html: inviteCoverSvg }} />
           </span>
         </button>
       )}
