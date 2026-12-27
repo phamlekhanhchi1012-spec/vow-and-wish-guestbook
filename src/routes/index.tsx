@@ -132,7 +132,7 @@ function Index() {
         </button>
       )}
       <header className="site-header">
-        <a href="#top" className="brand-mark" aria-label="Vũ and Tú Uyên, home"><span>V</span><i>&</i><span>U</span></a>
+        <a href="#top" className="brand-home" aria-label="Back to top">HOME</a>
         <nav aria-label="Main navigation">
           <a href="#invitation">THE INVITATION</a>
           <a href="#details">THE DAY</a>
@@ -146,7 +146,7 @@ function Index() {
         <div className="hero-frame">
           <div className="hero-inner">
             <p className="hero-overline">TOGETHER WITH JOY</p>
-            <div className="crest" aria-hidden="true"><span>V</span><i>&</i><span>U</span></div>
+            
             <p className="hero-invite">WITH FULL HEARTS,</p>
             <h1 id="hero-title"><span className="hero-script"><span>Anh Vũ</span><i>&</i><span>Tú Uyên</span></span></h1>
             <p className="hero-subtitle">invite you to celebrate their wedding</p>
