@@ -127,7 +127,16 @@ function Index() {
         >
           <span className="opening-envelope" aria-hidden="true">
             <span className="opening-emboss" />
-            <span className="opening-wax"><span className="wax-leaf">❧</span></span>
+            <span className="opening-card">
+              <span className="opening-card-inner">
+                <span className="opening-kicker">TOGETHER WITH JOY</span>
+                <span className="opening-monogram">V <i>&</i> U</span>
+                <span className="opening-names">Anh Vũ <i>&</i><br />Tú Uyên</span>
+                <span className="opening-date">23 · 07 · 2027</span>
+                <span className="open-invitation"><span>Click to open</span><i>↗</i></span>
+              </span>
+              <span className="opening-wax"><span className="wax-leaf">❧</span></span>
+            </span>
           </span>
         </button>
       )}
