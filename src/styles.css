@@ -2205,6 +2205,92 @@ body {
   pointer-events: none;
   animation: openingCue 1.8s ease-in-out infinite;
 }
+/* Complete invitation cover UI: card, monogram, names, date and explicit CTA */
+.opening-screen::after { content: none !important; }
+.opening-envelope {
+  display: grid !important;
+  place-items: center !important;
+  padding: clamp(22px, 5vw, 46px) !important;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(255,255,255,.045), transparent 62%),
+    repeating-linear-gradient(38deg, rgba(255,255,255,.014) 0 1px, transparent 1px 5px),
+    linear-gradient(145deg, #70202f 0%, #4a0717 56%, #2b0710 100%) !important;
+}
+.opening-card {
+  width: min(100%, 390px) !important;
+  min-height: min(590px, 76svh) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 48px 28px 72px !important;
+  border: 1px solid rgba(250,240,230,.38) !important;
+  border-radius: 2px !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.055), transparent 58%),
+    linear-gradient(145deg, #651326, #4a0717 58%, #350510) !important;
+  color: #faf0e6 !important;
+  box-shadow: 0 24px 65px rgba(15,0,5,.32), inset 0 0 45px rgba(20,0,8,.18) !important;
+  transform: rotate(-1deg) !important;
+}
+.opening-card::before {
+  inset: 13px !important;
+  border: 1px solid rgba(250,240,230,.24) !important;
+}
+.opening-card-inner { gap: 0 !important; }
+.opening-kicker {
+  color: rgba(250,240,230,.76) !important;
+  font: 500 8px/1.5 "DM Sans",sans-serif !important;
+  letter-spacing: .28em !important;
+}
+.opening-monogram {
+  width: 58px !important; height: 58px !important;
+  margin: 34px 0 28px !important;
+  border-color: rgba(250,240,230,.55) !important;
+  color: #faf0e6 !important;
+  font: 23px "Cormorant Garamond",serif !important;
+}
+.opening-monogram i, .opening-names i { color: #e4c6b8 !important; }
+.opening-names {
+  color: #faf0e6 !important;
+  font: 400 clamp(48px, 8vw, 66px)/1.1 "Great Vibes",cursive !important;
+  text-align: center !important;
+}
+.opening-date {
+  margin-top: 27px !important;
+  color: rgba(250,240,230,.78) !important;
+  font: 500 8px/1.5 "DM Sans",sans-serif !important;
+  letter-spacing: .25em !important;
+}
+.open-invitation {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-top: 48px !important;
+  padding: 11px 4px !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(250,240,230,.55) !important;
+  color: #faf0e6 !important;
+  background: transparent !important;
+}
+.open-invitation span { font: 400 31px/1 "Great Vibes",cursive !important; }
+.open-invitation i { color: #e4c6b8 !important; font-style: normal !important; }
+.opening-card .opening-wax {
+  right: 20px !important; bottom: 20px !important; left: auto !important; top: auto !important;
+  transform: none !important;
+  width: 52px !important; height: 52px !important;
+}
+.opening-screen.is-opening .opening-card {
+  animation: cover-card-lift .9s cubic-bezier(.2,.72,.18,1) forwards;
+}
+@keyframes cover-card-lift {
+  0% { transform: rotate(-1deg) translateY(0) scale(1); }
+  45% { transform: rotate(1deg) translateY(-12px) scale(1.025); }
+  100% { transform: rotate(5deg) translateY(-35px) scale(1.08); opacity: 0; }
+}
+@media (max-width: 640px) {
+  .opening-envelope { width: min(calc(100vw - 24px), 430px) !important; height: min(calc(100svh - 24px), 850px) !important; }
+  .opening-card { min-height: min(570px, 72svh) !important; }
+}
 @keyframes openingCue {
   0%, 100% { opacity: .62; letter-spacing: .28em; }
   50% { opacity: 1; letter-spacing: .34em; }
