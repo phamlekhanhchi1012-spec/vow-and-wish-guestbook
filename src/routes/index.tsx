@@ -163,6 +163,7 @@ function Index() {
             <p className="hero-date">{dateLong}</p>
             <p className="hero-location">SAVE THE DATE · {dateShort}</p>
           </div>
+          <span className="hero-wax-seal" aria-hidden="true"><span>❧</span></span>
         </div>
         <a className="scroll-cue" href="#invitation"><span>SCROLL TO EXPLORE</span><ArrowDown size={14} strokeWidth={1.4} /></a>
       </section>
