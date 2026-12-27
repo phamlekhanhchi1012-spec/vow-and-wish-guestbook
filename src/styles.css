@@ -2172,7 +2172,43 @@ body {
 .form-submit:hover:not(:disabled) { background: transparent !important; color: #4a0717 !important; }
 .message-card { border-color: rgba(74,7,23,.18) !important; }
 .footer-names, .footer-monogram, .footer-line { color: #4a0717 !important; }
-.opening-screen { background: #faf0e6 !important; }
+/* Restore the original burgundy invitation cover and its click-to-open cue */
+.opening-screen {
+  background: #4a0717 !important;
+  color: #faf0e6 !important;
+}
+.opening-envelope {
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(255,255,255,.045), transparent 62%),
+    repeating-linear-gradient(38deg, rgba(255,255,255,.014) 0 1px, transparent 1px 5px),
+    linear-gradient(145deg, #70202f 0%, #4a0717 56%, #2b0710 100%) !important;
+  box-shadow: 0 24px 70px rgba(25,0,8,.38), inset 0 0 70px rgba(20,3,8,.25) !important;
+}
+.opening-envelope::after {
+  border-color: rgba(250,240,230,.28) !important;
+}
+.opening-wax {
+  border-color: #e5cb8b !important;
+  background: radial-gradient(circle at 32% 25%, #f0d995 0%, #c5a75d 42%, #8e6b35 74%, #d6b96f 100%) !important;
+}
+.wax-leaf { color: #6d582d !important; }
+.opening-screen::after {
+  content: "CLICK TO OPEN";
+  position: absolute;
+  left: 50%;
+  bottom: max(38px, calc((100svh - min(100svh - 52px, 790px)) / 2 + 24px));
+  transform: translateX(-50%);
+  color: rgba(250,240,230,.88);
+  font: 500 9px/1 "DM Sans", sans-serif;
+  letter-spacing: .28em;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: openingCue 1.8s ease-in-out infinite;
+}
+@keyframes openingCue {
+  0%, 100% { opacity: .62; letter-spacing: .28em; }
+  50% { opacity: 1; letter-spacing: .34em; }
+}
 
 /* Consistent motion language across sections and interactive controls */
 @keyframes pageEnter {
