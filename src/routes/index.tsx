@@ -118,25 +118,19 @@ function Index() {
         <button
           className={isOpening ? "opening-screen is-opening" : "opening-screen"}
           type="button"
-          aria-label="Open wedding invitation"
+          aria-label="Open the wedding invitation"
           disabled={isOpening}
           onClick={() => {
+            if (isOpening) return;
             setIsOpening(true);
-            window.setTimeout(() => setIsOpened(true), 900);
+            window.setTimeout(() => setIsOpened(true), 850);
           }}
         >
           <span className="opening-envelope" aria-hidden="true">
             <span className="opening-emboss" />
-            <span className="opening-card">
-              <span className="opening-card-inner">
-                <span className="opening-kicker">TOGETHER WITH JOY</span>
-                <span className="opening-monogram">V <i>&</i> U</span>
-                <span className="opening-names">Anh Vũ <i>&</i><br />Tú Uyên</span>
-                <span className="opening-date">23 · 07 · 2027</span>
-                <span className="open-invitation"><span>Click to open</span><i>↗</i></span>
-              </span>
-              <span className="opening-wax"><span className="wax-leaf">❧</span></span>
-            </span>
+            <span className="opening-flap opening-flap-left" />
+            <span className="opening-flap opening-flap-right" />
+            <span className="opening-wax"><span className="wax-leaf">✿</span></span>
           </span>
         </button>
       )}
