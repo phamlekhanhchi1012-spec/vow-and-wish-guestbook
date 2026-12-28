@@ -145,6 +145,14 @@ function Index() {
 
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-frame">
+          <img
+            className="hero-photo"
+            src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1900&q=85"
+            alt=""
+            fetchPriority="high"
+            width={1900}
+            height={1267}
+          />
           <div className="hero-inner">
             <p className="hero-overline">TOGETHER WITH JOY</p>
             
